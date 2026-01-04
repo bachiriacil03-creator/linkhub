@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #5a6c7d;
+            --border-color: #e1e8ed;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --accent: #3498db;
+            --navbar-height: 70px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --text-primary: #eaeaea;
+            --text-secondary: #a8b2c1;
+            --border-color: #2d3748;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            padding-top: var(--navbar-height);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-card);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent);
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.7rem 1rem 0.7rem 2.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .theme-toggle, .info-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle:hover, .info-btn:hover {
+            transform: scale(1.1);
+            color: var(--accent);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal {
+            background-color: var(--bg-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUp 0.4s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+            background-color: var(--bg-secondary);
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .creator-section {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .creator-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .creator-role {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent), #2980b9);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .portfolio-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .powered-by {
+            margin-bottom: 1.5rem;
+        }
+
+        .powered-title {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .logos-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .logo-circle.beta {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        .logo-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .modal-footer {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            animation: fadeInGrid 0.5s ease;
+        }
+
+        @keyframes fadeInGrid {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px var(--bg-card);
+        }
+
+        .status-free {
+            background-color: #27ae60;
+        }
+
+        .status-partial {
+            background-color: #f39c12;
+        }
+
+        .status-paid {
+            background-color: #e74c3c;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .card-icon {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .card-branches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .branch-tag {
+            background-color: var(--bg-secondary);
+            color: var(--text-secondary);
+            padding: 0.3rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            text-transform: capitalize;
+        }
+
+        .branch-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            min-height: 140px;
+            height: fit-content;
+        }
+
+        .branch-card .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .branch-card .card-title {
+            text-align: center;
+            text-transform: capitalize;
+            margin-bottom: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        .empty-state p {
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --navbar-height: auto;
+            }
+
+            body {
+                padding-top: 140px;
+            }
+
+            .navbar-content {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+                align-items: stretch;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .search-container {
+                max-width: 100%;
+                order: 3;
+            }
+
+            .nav-actions {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.2rem;
+            }
+
+            .card-title {
+                font-size: 1.2rem;
+            }
+
+            .card-description {
+                font-size: 0.9rem;
+            }
+
+            .modal {
+                padding: 2rem 1.5rem;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .logos-container {
+                gap: 1rem;
+            }
+
+            .logo-circle {
+                width: 70px;
+                height: 70px;
+                font-size: 1.7rem;
+                background: white;padding: 5px;
+            }
+            #imgacil{height: 100px ;width: 100px;
+                align-self: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 150px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-link {
+                font-size: 0.95rem;
+            }
+
+            .card-icons {
+                gap: 0.5rem;
+            }
+
+            .card-icon {
+                font-size: 1rem;
+            }
+
+            .branch-tag {
+                font-size: 0.75rem;
+                padding: 0.25rem 0.6rem;
+            }
+
+            .branch-card {
+                min-height: 120px;
+                padding: 1.5rem;
+            }
+
+            .branch-card .card-icon {
+                font-size: 2rem;
+            }
+        }
+
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            margin-bottom: 0.5rem;
+            z-index: 100;
+        }
+
+        .tooltip:hover::before {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            .tooltip::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <a href="#" class="logo" id="logoLink">LinksHub</a>
+            <div class="nav-links">
+                <a class="nav-link active" id="allLinksNav">All Links</a>
+                <a class="nav-link" id="branchesNav">Branches</a>
+            </div>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search links, branches..." id="searchInput">
+            </div>
+            <div class="nav-actions">
+                <button class="info-btn" id="infoBtn">
+                    <i class="fas fa-info-circle"></i>
+                </button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-header">
+                <h2 class="modal-title">About LinksHub</h2>
+                <p class="modal-subtitle">Your Gateway to Essential Web Resources</p>
+            </div>
+
+            <div class="creator-section" style="display: flex;align-items: center;justify-content: center;flex-direction: column;">
+                <img src="IMG.jpg" class="logo-circle" id="imgacil" alt="">
+                <div class="creator-name">Bachiri Acil</div>
+                <div class="creator-role">Web Developer</div>
+                <a href="https://portfolio-bachiri-acil.com" target="_blank" class="portfolio-link">
+                    <i class="fas fa-globe"></i> Visit Portfolio
+                </a>
+            </div>
+
+            <div class="powered-by">
+                <div class="powered-title">Powered By</div>
+                <div class="logos-container">
+                    <div class="logo-item">
+                        <img src="svg2.svg" class="logo-circle" alt="">
+                        <div class="logo-name">A3 Studio</div>
+                    </div>
+                    <div class="logo-item">
+                        <img src="svg.svg" class="logo-circle" alt="">
+                        <div class="logo-name">Beta Club</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <i class="fas fa-copyright"></i> 2025 All Rights Reserved
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="cards-grid" id="cardsGrid"></div>
+    </main>
+
+    <script>
+        // PUT YOUR LINKS DATA HERE
+        const linksData = [
+             {
+                name: "Freepik",
+                link: "https://www.freepik.com",
+                description: "Free and paid design resources including vectors, photos, and PSD files",
+                branches: ["design", "svg", "png", "sources"],
+                state: "partial"
+            },
+            {
+                name: "Unsplash",
+                link: "https://unsplash.com",
+                description: "Beautiful free images and photos for commercial use",
+                branches: ["photography", "images", "free"],
+                state: "free"
+            },
+            {
+                name: "FontAwesome",
+                link: "https://fontawesome.com",
+                description: "Icon library and toolkit with thousands of icons",
+                branches: ["icons", "design", "fonts"],
+                state: "partial"
+            },
+            {
+                name: "Dribbble",
+                link: "https://dribbble.com",
+                description: "Discover the world's top designers and creative professionals",
+                branches: ["design", "inspiration", "portfolio"],
+                state: "partial"
+            },
+            {
+                name: "CodePen",
+                link: "https://codepen.io",
+                description: "Social development environment for front-end designers and developers",
+                branches: ["code", "development", "frontend"],
+                state: "free"
+            },
+            {
+                name: "GitHub",
+                link: "https://github.com",
+                description: "Platform for version control and collaboration",
+                branches: ["code", "development", "git"],
+                state: "free"
+            },
+            {
+                name: "Adobe Creative Cloud",
+                link: "https://www.adobe.com",
+                description: "Professional creative tools including Photoshop, Illustrator, and more",
+                branches: ["design", "sources", "professional"],
+                state: "paid"
+            },
+            {
+                name: "Figma",
+                link: "https://www.figma.com",
+                description: "Collaborative interface design tool",
+                branches: ["design", "ui", "collaboration"],
+                state: "partial"
+            },
+            {
+                name: "Google Fonts",
+                link: "https://fonts.google.com",
+                description: "Free and open-source font library",
+                branches: ["fonts", "typography", "free"],
+                state: "free"
+            },
+            {
+                name: "Pexels",
+                link: "https://www.pexels.com",
+                description: "Free stock photos and videos shared by creators",
+                branches: ["photography","money", "images", "video","data","ai","news"],
+                state: "free"
+            },
+            {
+                name: "Canva",
+                link: "https://www.canva.com",
+                description: "Easy-to-use design tool with templates",
+                branches: ["design", "templates", "graphics"],
+                state: "partial"
+            },
+            {
+                name: "Stack Overflow",
+                link: "https://stackoverflow.com",
+                description: "Q&A community for programmers",
+                branches: ["code", "development", "community"],
+                state: "free"
+            }
+        ];
+
+       
+        const branchIcons = {
+             design: "fas fa-palette",
+            svg: "fas fa-vector-square",
+            png: "fas fa-image",
+            images: "fas fa-images",
+            free: "fas fa-gift",
+            fonts: "fas fa-font",
+            inspiration: "fas fa-lightbulb",
+            code: "fas fa-code",
+            web: "fas fa-globe",
+            api: "fas fa-plug",
+            data: "fas fa-database",
+            ui: "fas fa-desktop",
+            templates: "fas fa-table-cells",
+            ai: "fas fa-robot",
+            chatbot: "fas fa-comments",
+            podcast: "fas fa-podcast",
+            music: "fas fa-music",
+            video: "fas fa-video",
+            books: "fas fa-book",
+            community: "fas fa-users",
+            videoedit: "fas fa-film",
+            audio: "fas fa-headphones",
+            app: "fas fa-mobile-screen",
+            powerpoint: "fas fa-file-powerpoint",
+            education: "fas fa-graduation-cap",
+            bureatics: "fas fa-briefcase",
+            "3d": "fas fa-cube",
+            motivation: "fas fa-fire",
+            icons: "fas fa-icons",
+            photography: "fas fa-camera",
+            portfolio: "fas fa-briefcase",
+            frontend: "fas fa-browser",
+            git: "fas fa-code-branch",
+            opensource: "fas fa-code-branch",
+            professional: "fas fa-star",
+            ux: "fas fa-pencil-ruler",
+            prototype: "fas fa-sitemap",
+            typography: "fas fa-text",
+            stock: "fas fa-layer-group",
+            graphics: "fas fa-paint-brush",
+            learning: "fas fa-book-open",
+            programming: "fas fa-laptop-code",
+            automation: "fas fa-robot",
+            writing: "fas fa-pen",
+            art: "fas fa-palette",
+            generation: "fas fa-wand-magic-sparkles",
+            streaming: "fas fa-stream",
+            entertainment: "fas fa-tv",
+            testing: "fas fa-vial",
+            development: "fas fa-laptop-code",
+            integration: "fas fa-link",
+            backend: "fas fa-server",
+            machinelearning: "fas fa-brain",
+            analytics: "fas fa-chart-line",
+            reading: "fas fa-book-reader",
+            literature: "fas fa-feather",
+            reviews: "fas fa-star-half-alt",
+            production: "fas fa-video",
+            colorgrading: "fas fa-palette",
+            memes: "fas fa-face-grin-tears",
+            social: "fas fa-share-nodes",
+            nlp: "fas fa-language",
+            productivity: "fas fa-list-check",
+            notes: "fas fa-note-sticky",
+            collaboration: "fas fa-people-group",
+            projectmanagement: "fas fa-tasks",
+            presentation: "fas fa-chalkboard-user",
+            certificates: "fas fa-certificate",
+            university: "fas fa-university",
+            skills: "fas fa-award",
+            training: "fas fa-dumbbell",
+            modeling: "fas fa-cube",
+            ar: "fas fa-vr-cardboard",
+            vr: "fas fa-vr-cardboard",
+            animation: "fas fa-film",
+            blogging: "fas fa-blog",
+            articles: "fas fa-newspaper",
+            cloud: "fas fa-cloud",
+            career: "fas fa-briefcase",
+            languages: "fas fa-language",
+            mobile: "fas fa-mobile",
+            math: "fas fa-calculator",
+            networking: "fas fa-network-wired",
+            colors: "fas fa-palette",
+            tools: "fas fa-toolbox",
+            photo: "fas fa-camera-retro",
+            editing: "fas fa-edit",
+            grammar: "fas fa-spell-check",
+            creative: "fas fa-lightbulb",
+            audiobooks: "fas fa-headphones",
+            hosting: "fas fa-server",
+            recording: "fas fa-record-vinyl",
+            whiteboard: "fas fa-chalkboard",
+            brainstorming: "fas fa-brain",
+            communication: "fas fa-comment",
+            gaming: "fas fa-gamepad",
+            business: "fas fa-building",
+            videocall: "fas fa-video",
+            remote: "fas fa-house-laptop",
+            storage: "fas fa-database",
+            backup: "fas fa-cloud-arrow-up",
+            sync: "fas fa-arrows-rotate",
+            transfer: "fas fa-exchange-alt",
+            sharing: "fas fa-share",
+            distribution: "fas fa-upload",
+            live: "fas fa-signal",
+            ecommerce: "fas fa-shopping-cart",
+            website: "fas fa-globe",
+            sales: "fas fa-dollar-sign",
+            cms: "fas fa-file-code",
+            builder: "fas fa-hammer",
+            marketing: "fas fa-bullhorn",
+            email: "fas fa-envelope",
+            crm: "fas fa-address-book",
+            tracking: "fas fa-chart-bar",
+            payment: "fas fa-credit-card",
+            finance: "fas fa-money-bill",
+            crypto: "fas fa-bitcoin",
+            blockchain: "fas fa-link",
+            trading: "fas fa-chart-candlestick",
+            gamedev: "fas fa-gamepad"
+        };
+
+        let currentView = 'all';
+        let currentBranch = null;
+        let searchQuery = '';
+
+        const themeToggle = document.getElementById('themeToggle');
+        const allLinksNav = document.getElementById('allLinksNav');
+        const branchesNav = document.getElementById('branchesNav');
+        const searchInput = document.getElementById('searchInput');
+        const cardsGrid = document.getElementById('cardsGrid');
+        const logoLink = document.getElementById('logoLink');
+        const infoBtn = document.getElementById('infoBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.getElementById('modalClose');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = themeToggle.querySelector('i');
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        infoBtn.addEventListener('click', () => {
+            modalOverlay.classList.add('active');
+        });
+
+        modalClose.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        });
+
+        function getUniqueBranches() {
+            const branchesSet = new Set();
+            linksData.forEach(link => {
+                link.branches.forEach(branch => branchesSet.add(branch));
+            });
+            return Array.from(branchesSet).sort();
+        }
+
+        function createLinkCard(link) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.onclick = () => window.open(link.link, '_blank');
+
+            const statusClass = link.state === 'free' ? 'status-free' : 
+                               link.state === 'partial' ? 'status-partial' : 'status-paid';
+
+            const iconsHTML = link.branches
+                .map(branch => {
+                    const iconClass = branchIcons[branch] || 'fas fa-link';
+                    return `<i class="${iconClass} card-icon tooltip" data-tooltip="${branch}"></i>`;
+                })
+                .join('');
+
+            const branchTagsHTML = link.branches
+                .map(branch => `<span class="branch-tag">${branch}</span>`)
+                .join('');
+
+            card.innerHTML = `
+                <div class="card-status ${statusClass}"></div>
+                <div class="card-icons">${iconsHTML}</div>
+                <h3 class="card-title">${link.name}</h3>
+                <p class="card-description">${link.description}</p>
+                <div class="card-branches">${branchTagsHTML}</div>
+            `;
+
+            return card;
+        }
+
+        function createBranchCard(branch) {
+            const card = document.createElement('div');
+            card.className = 'card branch-card';
+            card.onclick = () => showBranchLinks(branch);
+
+            const iconClass = branchIcons[branch] || 'fas fa-folder';
+
+            card.innerHTML = `
+                <i class="${iconClass} card-icon"></i>
+                <h3 class="card-title">${branch}</h3>
+            `;
+
+            return card;
+        }
+
+        function showEmptyState(message) {
+            cardsGrid.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+
+        function filterLinks(links, query) {
+            if (!query) return links;
+            
+            const lowerQuery = query.toLowerCase();
+            return links.filter(link => {
+                return link.name.toLowerCase().includes(lowerQuery) ||
+                       link.description.toLowerCase().includes(lowerQuery) ||
+                       link.branches.some(branch => branch.toLowerCase().includes(lowerQuery));
+            });
+        }
+
+        function renderAllLinks() {
+            currentView = 'all';
+            currentBranch = null;
+            allLinksNav.classList.add('active');
+            branchesNav.classList.remove('active');
+
+            const filteredLinks = filterLinks(linksData, searchQuery);
+            cardsGrid.innerHTML = '';
+
+            if (filteredLinks.length === 0) {
+                showEmptyState('No links found matching your search');
+                return;
+            }
+
+            filteredLinks.forEach(link => {
+                cardsGrid.appendChild(createLinkCard(link));
+            });
+        }
+
+        function renderBranches() {
+            currentView = 'branches';
+            currentBranch = null;
+            allLinksNav.classList.remove('active');
+            branchesNav.classList.add('active');
+            searchInput.value = '';
+            searchQuery = '';
+
+            const branches = getUniqueBranches();
+            cardsGrid.innerHTML = '';
+
+            if (branches.length === 0) {
+                showEmptyState('No branches available');
+                return;
+            }
+
+            branches.forEach(branch => {
+                cardsGrid.appendChild(createBranchCard(branch));
+            });
+        }
+
+        function showBranchLinks(branch) {
+            currentView = 'branch';
+            currentBranch = branch;
+            allLinksNav.classList.remove('active');
+            branchesNav.classList.remove('active');
+
+            const branchLinks = linksData.filter(link => link.branches.includes(branch));
+            const filteredLinks = filterLinks(branchLinks, searchQuery);
+            
+            cardsGrid.innerHTML = '';
+
+            if (filteredLinks.length === 0) {
+                showEmptyState(`No links found in ${branch} matching your search`);
+                return;
+            }
+
+            filteredLinks.forEach(link => {
+                cardsGrid.appendChild(createLinkCard(link));
+            });
+        }
+
+        function handleSearch() {
+            searchQuery = searchInput.value.trim();
+            
+            if (currentView === 'all') {
+                renderAllLinks();
+            } else if (currentView === 'branch' && currentBranch) {
+                showBranchLinks(currentBranch);
+            } else if (currentView === 'branches') {
+                renderAllLinks();
+            }
+        }
+
+        allLinksNav.addEventListener('click', (e) => {
+            e.preventDefault();
+            searchInput.value = '';
+            searchQuery = '';
+            renderAllLinks();
+        });
+
+        branchesNav.addEventListener('click', (e) => {
+            e.preventDefault();
+            renderBranches();
+        });
+
+        logoLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            searchInput.value = '';
+            searchQuery = '';
+            renderAllLinks();
+        });
+
+        searchInput.addEventListener('input', handleSearch);
+
+        initTheme();
+        
+        if (linksData.length === 0) {
+            showEmptyState('No links available. Please add links to the linksData array.');
+        } else {
+            renderAllLinks();
+        }
+    </script>
+</body>
+</html>
